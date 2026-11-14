@@ -1,5 +1,23 @@
 # kuzpkg
 
+> **Project status: Archived and discontinued**
+>
+> kuzpkg is no longer maintained and should not be used for new package-management work. This repository is kept only as a historical reference.
+>
+> For Linux From Scratch systems, custom distributions, and personal OS builds, prefer an established package manager instead of continuing to maintain a pacman fork. The following package managers are the main alternatives to consider:
+>
+> - **pacman/libalpm** — the classic Arch package system; a good choice if you want pacman-compatible workflows and package semantics.
+> - **RPM + DNF** — widely used by Fedora, RHEL, CentOS, and related distributions; a strong option for RPM-based systems.
+> - **dpkg + apt** — standard for Debian, Ubuntu, and many derivatives.
+> - **apk (Alpine Linux)** — lightweight and efficient, especially for small, container-style systems and minimal distributions.
+> - **pkgsrc** — a portable, source-based package system that works well for custom or cross-platform systems.
+> - **Portage (emerge)** — a source-based system used by Gentoo and other rolling/custom environments.
+> - **xbps** — the package manager used by Void Linux; another good choice for custom builds.
+> - **Nix / nixpkgs** — a declarative package model that is valuable for reproducible, custom-system builds.
+> - **opkg / ipk** — useful for embedded Linux and appliance-style systems.
+>
+> The goal is not to claim that any one of these is universally "best," but rather to recommend using mature, actively maintained package managers that fit your target distro, package format, and dependency model. For LFS, BLFS, personal systems, and long-term distributions, continuing with an unsupported custom pacman fork is not recommended.
+
 **kuzpkg** is the package manager used by **Kuznix Linux**. It is a pacman fork, adapted for the Kuznix package format and workflow.
 
 > **Project status:** Early development and testing. kuzpkg is being developed and tested on Linux From Scratch (LFS).
@@ -8,7 +26,7 @@
 
 kuzpkg is a small project with a serious lack of developers. There is currently **only one developer in the kuzpkg GitHub repository**.
 
-You may see a much larger contributor count associated with the original **pacman** project, including around 253 developers/contributors. Those people are **not developers of kuzpkg** and are not contributors to this repository. kuzpkg is a separate project with its own development community, which is currently very small.
+You may see a much larger contributor count associated with the original **pacman** project, including around 253 developers/contributors. Those people are **not developers of kuzpkg** and are not part of the Kuznix project.
 
 The project is still being worked on, but the LFS and BLFS packaging work should be considered **testing/development work, not a claim of official or production-ready package repositories**.
 
@@ -26,9 +44,7 @@ It is based on pacman/libalpm concepts, with Kuznix-specific changes and package
 
 ## Command interface
 
-kuzpkg provides a verb-first command interface for normal package-management tasks. The
-pacman-style operation flags are retained during the transition, but new documentation
-should prefer the subcommands below.
+kuzpkg provides a verb-first command interface for normal package-management tasks. The pacman-style operation flags are retained during the transition, but new documentation should prefer the subcommands below.
 
 | Command | Equivalent legacy operation |
 | --- | --- |
@@ -45,13 +61,9 @@ should prefer the subcommands below.
 | `kuzpkg groups` | `kuzpkg -Sg` |
 | `kuzpkg check` | `kuzpkg -Qk` |
 
-The `build` subcommand currently uses the existing `makepkg` backend, keeping PKGBUILD
-compatibility while making `kuzpkg build` the user-facing entry point. The backend can
-be replaced later without changing the command users type.
+The `build` subcommand currently uses the existing `makepkg` backend, keeping PKGBUILD compatibility while making `kuzpkg build` the user-facing entry point. The backend can be replaced later without changing the command users type.
 
-The long-term command-line interface is intended to be verb-first; pacman-style
-operations such as `kuzpkg -S` may be deprecated and eventually removed after the
-subcommand interface has matured.
+The long-term command-line interface is intended to be verb-first; pacman-style operations such as `kuzpkg -S` may be deprecated and eventually removed after the subcommand interface has matured.
 
 ## Package format
 
@@ -63,7 +75,7 @@ The format is designed for the Kuznix package ecosystem while keeping the famili
 
 A major part of kuzpkg development is testing it while building systems based on **Linux From Scratch** and experimenting with software from **Beyond Linux From Scratch**.
 
-The packages created during this work are primarily useful for testing kuzpkg, its dependency handling, package installation, upgrades, and the wider Kuznix build system. They should not currently be interpreted as a finished LFS/BLFS distribution repository.
+The packages created during this work are primarily useful for testing kuzpkg, its dependency handling, package installation, upgrades, and the wider Kuznix build system. They should not currently be treated as official or production-ready packages.
 
 ## Development
 
@@ -71,7 +83,7 @@ kuzpkg currently has a lack of developers, with **one developer in this GitHub r
 
 The project is nevertheless active. Contributions, testing, bug reports, documentation improvements, and packaging help are welcome.
 
-The maintainer was born on **December 2, 2011**, and grew up around technology from a later generation while working on a project inspired by the Linux ecosystem of earlier eras. In that sense, kuzpkg is a modern project with a bit of a **2009-era Linux feel**.
+The maintainer was born on **December 2, 2011**, and grew up around technology from a later generation while working on a project inspired by the Linux ecosystem of earlier eras. In that sense, kuzpkg reflects a personal and historical interest in package-manager design rather than a mature, production-ready distribution package system.
 
 If you are interested in helping with development or packaging, open an issue or pull request.
 
@@ -84,3 +96,5 @@ kuzpkg is licensed under the **GNU General Public License version 2.0 (GPL-2.0)*
 kuzpkg is part of the **Kuznix Linux** project.
 
 The long-term goal is to provide a complete Linux distribution built around Kuznix's own package management and system tooling, with kuzpkg serving as a core part of that ecosystem.
+
+
